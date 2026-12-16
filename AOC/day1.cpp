@@ -1,11 +1,24 @@
 #include <iostream>
 #include <vector>
+#include <fstream>
 #include <unordered_map>
 using namespace std;
 
 int main()
 {
-    vector<int> data = {57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43, 76, 43, 78, 57, 45, 57, 76, 43, 43, 76};
+    // vector<int> data = {57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43, 76, 43, 78, 57, 45, 57, 76, 43, 43, 76};
+    ifstream in( /* PUT FILE PATH HERE */ );
+    if (!in) {
+        cerr << "could not open input\n";
+        return 1;
+    }
+
+    vector<int> data;
+    int id;
+    while (in >> id) {
+        data.push_back(id);
+    }
+    
     vector<pair<int,int>> sorted;
 
     unordered_map<int, int> occurance;
@@ -34,10 +47,10 @@ int main()
         sorted[j+1] = value;
     }
 
-    // for (auto x : sorted)
-    // {       
-    //     cout << x.first << " : " << x.second << endl;
-    // }
+    for (auto x : sorted)
+    {       
+        cout << x.first << " : " << x.second << endl;
+    }
 
     int result = sorted[0].first * sorted[1].first * sorted[2].first;
     cout<<result<<endl;
