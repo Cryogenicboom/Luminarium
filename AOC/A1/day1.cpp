@@ -7,7 +7,7 @@ using namespace std;
 int main()
 {
     // vector<int> data = {57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43, 76, 43, 78, 57, 45, 57, 76, 43, 43, 76};
-    ifstream in( /* PUT FILE PATH HERE */ );
+    ifstream in("/home/cryoboom/Concepts/Luminarium/AOC/id_list.txt");
     if (!in) {
         cerr << "could not open input\n";
         return 1;
@@ -39,7 +39,7 @@ int main()
         pair<int,int> value = sorted[i];
         int j = i - 1;
 
-        while( j >= 0 && sorted[j].second < value.second)
+        while( j >= 0 && sorted[j].second > value.second)
         {
             sorted[j+1] = sorted[j];
             j--;
